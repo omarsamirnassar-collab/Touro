@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOURO — Your world, your people</title>
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#111;--line:#252525;--muted:#929292;--white:#f5f5f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Inter,system-ui,Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
+.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1180px)/2));position:sticky;top:0;background:#090909ed;backdrop-filter:blur(14px);z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:900;letter-spacing:4px}.logo{width:34px;height:34px;border-radius:11px;background:#fff;color:#080808;display:grid;place-items:center;font-size:20px;letter-spacing:0}
+.search{width:min(270px,35vw);background:#171717;border:1px solid #292929;border-radius:10px;padding:10px 13px;color:white;outline:none}
+.layout{max-width:1180px;margin:28px auto;padding:0 18px;display:grid;grid-template-columns:205px minmax(0,610px) 245px;gap:25px}
+.side{position:sticky;top:90px;height:max-content}.nav{display:flex;align-items:center;gap:15px;width:100%;border:0;background:transparent;color:#c9c9c9;text-align:left;padding:13px 14px;border-radius:11px;margin:3px 0}.nav:hover,.nav.active{background:#1b1b1b;color:white}.nav span{font-size:21px;width:23px;text-align:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px}.stories{display:flex;gap:17px;overflow:auto;padding:16px;margin-bottom:20px}.story{flex:0 0 62px;text-align:center;color:#aaa;font-size:11px}.ring{padding:3px;border-radius:50%;background:linear-gradient(45deg,#f5a623,#ed438c,#8a5cff);width:58px;height:58px;margin:auto auto 7px}.ring img{width:100%;height:100%;border-radius:50%;border:2px solid #111;object-fit:cover}
+.post{overflow:hidden;margin-bottom:20px}.posthead{display:flex;align-items:center;gap:11px;padding:13px}.avatar{width:37px;height:37px;border-radius:50%;object-fit:cover}.muted{color:var(--muted)}.sub{font-size:12px;color:var(--muted);margin-top:3px}.postimg{width:100%;aspect-ratio:1/1;object-fit:cover;background:#202020;display:block}.actions{display:flex;gap:17px;padding:12px 14px 4px}.iconbtn{border:0;background:none;font-size:23px;padding:0}.iconbtn:hover{opacity:.7}.postbody{padding:5px 14px 14px;font-size:14px}.caption{margin-top:8px;line-height:1.5}.commentline{display:flex;gap:9px;margin-top:12px}.commentline input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid #292929;color:white;padding:9px 0;outline:none}.commentline button{border:0;background:none;color:#aaa;font-size:12px}
+.suggest{padding:16px;margin-bottom:15px}.suggestrow{display:flex;align-items:center;justify-content:space-between;margin:14px 0;font-size:12px}.suggestuser{display:flex;align-items:center;gap:9px}.follow{border:0;background:none;color:#69a8ff;font-weight:700;font-size:12px}
+.profilemini{padding:16px;display:flex;gap:11px;align-items:center}.create{background:white;color:#080808;border:0;border-radius:10px;padding:10px 14px;font-weight:750}.create:hover{background:#ddd}
+.footer{font-size:11px;color:#686868;line-height:2;padding:8px}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:10;padding:18px}.modal.open{display:grid}.dialog{width:min(460px,100%);padding:20px}.dialogtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dialog input,.dialog textarea{width:100%;padding:12px;background:#1d1d1d;border:1px solid #333;border-radius:9px;color:white;margin:6px 0;outline:none}.dialog textarea{min-height:110px;resize:vertical}.wide{width:100%;margin-top:10px}
+.page{display:none}.page.active{display:block}.exploregrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.exploregrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}.empty{padding:45px 20px;text-align:center;color:#aaa}
+.bottom{display:none}
+@media(max-width:900px){.layout{grid-template-columns:185px minmax(0,610px);max-width:850px}.right{display:none}}
+@media(max-width:650px){.top{height:59px;padding:0 14px}.search{display:none}.layout{display:block;margin:14px auto;padding:0 10px}.side{display:none}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;justify-content:space-around;padding:13px;background:#090909;border-top:1px solid var(--line);z-index:6}.bottom button{background:none;border:0;font-size:22px}.post{border-radius:12px}.stories{gap:13px}.mobilepad{height:55px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="logo">T</div>TOURO</div><input id="search" class="search" placeholder="Search people or posts"><button class="create" id="newPost">＋ Create</button></header>
+<div class="layout">
+<aside class="side">
+ <button class="nav active" data-page="home"><span>⌂</span>Home</button>
+ <button class="nav" data-page="explore"><span>⌕</span>Explore</button>
+ <button class="nav" data-page="messages"><span>✉</span>Messages</button>
+ <button class="nav" data-page="notifications"><span>♡</span>Notifications</button>
+ <button class="nav" data-page="profile"><span>◉</span>Profile</button>
+ <button class="nav" id="sideCreate"><span>＋</span>Create post</button>
+</aside>
+<main>
+<section class="page active" id="home">
+ <div class="card stories">
+  <div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=12"></div>Your story</div>
+  <div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=11"></div>mohamed</div>
+  <div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=32"></div>sarah</div>
+  <div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=15"></div>youssef</div>
+  <div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=44"></div>nour</div>
+  <div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=53"></div>adam</div>
+ </div>
+ <div id="feed"></div>
+</section>
+<section class="page card" id="explore"><div style="padding:18px"><h2>Explore</h2><p class="muted">Discover something new.</p><div class="exploregrid" id="exploregrid"></div></div></section>
+<section class="page card" id="messages"><div class="empty"><h2>Messages</h2><p>Conversations will appear here when messaging is connected.</p></div></section>
+<section class="page card" id="notifications"><div class="empty"><h2>Notifications</h2><p>You're all caught up.</p></div></section>
+<section class="page card" id="profile"><div class="profilemini"><img class="avatar" style="width:65px;height:65px" src="https://i.pravatar.cc/100?img=12"><div><b>you_on_touro</b><div class="sub">0 posts · 0 followers · 0 following</div></div></div><div class="empty">Your posts will show up here.</div></section>
+<div class="mobilepad"></div>
+</main>
+<aside class="right">
+ <div class="card profilemini"><img class="avatar" src="https://i.pravatar.cc/100?img=12"><div><b>you_on_touro</b><div class="sub">Your account</div></div></div>
+ <div class="card suggest"><b class="muted" style="font-size:11px">SUGGESTED FOR YOU</b>
+ <div class="suggestrow"><div class="suggestuser"><img class="avatar" src="https://i.pravatar.cc/100?img=20"><b>adam.fx</b></div><button class="follow">Follow</button></div>
+ <div class="suggestrow"><div class="suggestuser"><img class="avatar" src="https://i.pravatar.cc/100?img=25"><b>noor.png</b></div><button class="follow">Follow</button></div>
+ <div class="suggestrow"><div class="suggestuser"><img class="avatar" src="https://i.pravatar.cc/100?img=30"><b>omar.exe</b></div><button class="follow">Follow</button></div></div>
+ <div class="footer">About · Help · Privacy · Terms<br>© 2026 TOURO</div>
+</aside>
+</div>
+<nav class="bottom"><button data-page="home">⌂</button><button data-page="explore">⌕</button><button id="mobileCreate">＋</button><button data-page="notifications">♡</button><button data-page="profile">◉</button></nav>
+<div class="modal" id="modal"><div class="dialog card"><div class="dialogtop"><b style="font-size:18px">Create a post</b><button id="close" class="iconbtn">×</button></div><input id="imageUrl" placeholder="Image URL (optional)"><textarea id="caption" placeholder="Write a caption..."></textarea><button class="create wide" id="publish">Share post</button><p class="sub">Demo mode: posts are saved only in this browser session.</p></div></div>
+<script>
+const $=s=>document.querySelector(s), feed=$('#feed');
+const seed=[
+ {user:'mohamed.jpg',place:'Alexandria, Egypt',avatar:11,img:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000',caption:'Chasing the moment. 🌄',likes:1284},
+ {user:'sarah.vibes',place:'Somewhere peaceful',avatar:32,img:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000',caption:"Somewhere I'd rather be.",likes:892}
+];
+function addPost(p){let el=document.createElement('article');el.className='card post';let head=document.createElement('div');head.className='posthead';head.innerHTML=`<img class="avatar" src="https://i.pravatar.cc/100?img=${p.avatar||12}"><div><b>${escapeHtml(p.user)}</b><div class="sub">${escapeHtml(p.place||'Just now')}</div></div>`;let img=document.createElement('img');img.className='postimg';img.src=p.img||'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000';img.alt='Post image';let actions=document.createElement('div');actions.className='actions';actions.innerHTML='<button class="iconbtn like">♡</button><button class="iconbtn focusComment">♧</button><button class="iconbtn">↗</button><span style="margin-left:auto">♧</span>';let body=document.createElement('div');body.className='postbody';let likes=document.createElement('b');likes.className='likes';likes.textContent=p.likes.toLocaleString()+' likes';let cap=document.createElement('div');cap.className='caption';let strong=document.createElement('b');strong.textContent=p.user+' ';cap.append(strong,document.createTextNode(p.caption||''));let comments=document.createElement('div');comments.className='comments';let line=document.createElement('div');line.className='commentline';let input=document.createElement('input');input.placeholder='Add a comment...';let send=document.createElement('button');send.textContent='Post';line.append(input,send);send.onclick=()=>{if(input.value.trim()){let c=document.createElement('div');c.style.marginTop='8px';let b=document.createElement('b');b.textContent='you_on_touro ';c.append(b,document.createTextNode(input.value.trim()));comments.append(c);input.value=''}};actions.querySelector('.like').onclick=e=>{let b=e.currentTarget,on=b.textContent==='♥';b.textContent=on?'♡':'♥';b.style.color=on?'':'#ff5277';p.likes+=on?-1:1;likes.textContent=p.likes.toLocaleString()+' likes'};actions.querySelector('.focusComment').onclick=()=>input.focus();body.append(likes,cap,comments,line);el.append(head,img,actions,body);feed.append(el)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+seed.reverse().forEach(addPost);
+$('#exploregrid').innerHTML=['photo-1500530855697-b586d89ba3ee','photo-1470770841072-f978cf4d019e','photo-1518837695005-2083093ee35b','photo-1501785888041-af3ef285b470'].map(x=>`<img src="https://images.unsplash.com/${x}?w=500">`).join('');
+function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===id))}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
+document.querySelectorAll('.follow').forEach(b=>b.onclick=()=>{b.textContent=b.textContent==='Follow'?'Following':'Follow';b.style.color=b.textContent==='Following'?'#999':'#69a8ff'});
+function open(){ $('#modal').classList.add('open') }function close(){ $('#modal').classList.remove('open') }
+['#newPost','#sideCreate','#mobileCreate'].forEach(s=>$(s).onclick=open);$('#close').onclick=close;$('#modal').onclick=e=>{if(e.target.id==='modal')close()};
+$('#publish').onclick=()=>{let caption=$('#caption').value.trim(),url=$('#imageUrl').value.trim();if(!caption&&!url)return;addPost({user:'you_on_touro',avatar:12,img:url,caption,likes:0,place:'Just now'});$('#caption').value='';$('#imageUrl').value='';close();page('home')};
+$('#search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('.post').forEach(p=>p.style.display=p.textContent.toLowerCase().includes(q)?'':'none')});
+</script>
+</body></html>
